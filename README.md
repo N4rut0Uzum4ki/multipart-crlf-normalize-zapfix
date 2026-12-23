@@ -11,6 +11,8 @@ The Text view still looks completely normal, but the server comes back with a "m
 
 Ran into this while doing the PortSwigger "Web shell upload via Content-Type restriction bypass" lab — kept editing the Content-Type to bypass the filter and kept getting the error, until I figured out ZAP was the one eating the CR, not me.
 
+Specifically: uploading a file, then deleting the image content and pasting in a PHP web shell payload instead, while keeping the filename/extension trick to bypass the Content-Type check — that's the step where editing Content-Type back and forth kept triggering the CR-stripping bug.
+
 ## What this add-on does
 
 Hooks into every outgoing multipart request right before it's sent, scans each header line for every attached part, and re-inserts the CR wherever it's missing. Then it updates `Content-Length` to match. It works at the output stage rather than patching ZAP's core Request Editor code.
